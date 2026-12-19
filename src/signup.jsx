@@ -1,198 +1,214 @@
-import './index.css';
-import 'bootstrap/dist/css/bootstrap.min.css';
-import Navbar from './navbar';
 import React, { useState } from 'react';
+import Navbar from './navbar';
 import Footer from './footer';
+import { FaUser, FaEnvelope, FaLock, FaVenusMars } from 'react-icons/fa';
 
-export default function Signup (){
+export default function Signup() {
+  const [showLogin, setShowLogin] = useState(false);
+  const [statusMessage, setStatusMessage] = useState('');
 
-    const [showLogin, setShowLogin] = useState(true);
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setStatusMessage(
+      showLogin
+        ? 'Welcome back — your saved itineraries are ready.'
+        : 'Account created — check your inbox to confirm your Ventures profile.'
+    );
+  };
 
-    const handleLogin = () => {
-        setShowLogin(false);
-    };
+  const heroImage = `${process.env.PUBLIC_URL}/gratisography-colorful-boots-free-stock-photo.jpg`;
 
-    const handleRegister = () => {
-        setShowLogin(true);
-    };
+  return (
+    <>
+      <div
+        className="opening auth-hero"
+        style={{ backgroundImage: `url("${heroImage}")` }}
+      >
+        <Navbar />
 
-    return (
-        <>
-        <div className="opening text-center">
-         <Navbar></Navbar>
-         {showLogin ? (
-         <div id="content" className="content">
-        <div>
-          <h3 className="formtxt"><em>Signup</em></h3>
-          <br />
-          <h4 className="formtxt">Personal Details</h4>
+        <div className="auth-shell">
+          <div className="auth-panel">
+            <div className="text-center mb-3">
+              <h1 className="h3 mb-1">
+                {showLogin ? 'Welcome Back' : 'Join Ventures'}
+              </h1>
+              <p className="text-muted small mb-0">
+                Save custom routes, compare dates, and manage bookings in one place.
+              </p>
+            </div>
+
+            <div className="auth-tabs" role="tablist">
+              <span
+                className={`auth-tab-indicator ${showLogin ? 'is-login' : ''}`}
+                aria-hidden="true"
+              />
+              <button
+                type="button"
+                role="tab"
+                aria-selected={!showLogin}
+                className={`auth-tab ${!showLogin ? 'active' : ''}`}
+                onClick={() => {
+                  setShowLogin(false);
+                  setStatusMessage('');
+                }}
+              >
+                Create Account
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={showLogin}
+                className={`auth-tab ${showLogin ? 'active' : ''}`}
+                onClick={() => {
+                  setShowLogin(true);
+                  setStatusMessage('');
+                }}
+              >
+                Sign In
+              </button>
+            </div>
+
+            <form onSubmit={handleSubmit}>
+              {!showLogin && (
+                <div className="row g-3 mb-3">
+                  <div className="col-sm-6 editorial-field">
+                    <label htmlFor="signup-fn" className="editorial-label">
+                      First Name
+                    </label>
+                    <div className="auth-input-wrap">
+                      <FaUser className="auth-input-icon" />
+                      <input
+                        id="signup-fn"
+                        name="firstName"
+                        type="text"
+                        className="editorial-input"
+                        placeholder="First name"
+                        required
+                      />
+                    </div>
+                    <span className="editorial-underline-bar" />
+                  </div>
+
+                  <div className="col-sm-6 editorial-field">
+                    <label htmlFor="signup-ln" className="editorial-label">
+                      Last Name
+                    </label>
+                    <div className="auth-input-wrap">
+                      <FaUser className="auth-input-icon" />
+                      <input
+                        id="signup-ln"
+                        name="lastName"
+                        type="text"
+                        className="editorial-input"
+                        placeholder="Last name"
+                        required
+                      />
+                    </div>
+                    <span className="editorial-underline-bar" />
+                  </div>
+                </div>
+              )}
+
+              <div className="mb-3 editorial-field">
+                <label htmlFor="auth-email" className="editorial-label">
+                  Email Address
+                </label>
+                <div className="auth-input-wrap">
+                  <FaEnvelope className="auth-input-icon" />
+                  <input
+                    id="auth-email"
+                    name="email"
+                    type="email"
+                    className="editorial-input"
+                    placeholder="traveler@example.com"
+                    required
+                  />
+                </div>
+                <span className="editorial-underline-bar" />
+              </div>
+
+              <div className="mb-3 editorial-field">
+                <label htmlFor="auth-password" className="editorial-label">
+                  Password
+                </label>
+                <div className="auth-input-wrap">
+                  <FaLock className="auth-input-icon" />
+                  <input
+                    id="auth-password"
+                    name="password"
+                    type="password"
+                    className="editorial-input"
+                    placeholder="Enter password"
+                    required
+                  />
+                </div>
+                <span className="editorial-underline-bar" />
+              </div>
+
+              {!showLogin && (
+                <>
+                  <div className="mb-3 editorial-field">
+                    <label htmlFor="signup-confirm" className="editorial-label">
+                      Confirm Password
+                    </label>
+                    <div className="auth-input-wrap">
+                      <FaLock className="auth-input-icon" />
+                      <input
+                        id="signup-confirm"
+                        name="confirmPassword"
+                        type="password"
+                        className="editorial-input"
+                        placeholder="Re-enter password"
+                        required
+                      />
+                    </div>
+                    <span className="editorial-underline-bar" />
+                  </div>
+
+                  <div className="mb-3 editorial-field">
+                    <label htmlFor="signup-gender" className="editorial-label">
+                      Gender (Optional)
+                    </label>
+                    <div className="auth-input-wrap">
+                      <FaVenusMars className="auth-input-icon" />
+                      <select id="signup-gender" name="gender" className="editorial-select">
+                        <option value="">Prefer not to say</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                      </select>
+                    </div>
+                    <span className="editorial-underline-bar" />
+                  </div>
+                </>
+              )}
+
+              <div className="d-flex justify-content-between align-items-center mb-3 small">
+                <label className="form-check-label d-flex align-items-center gap-2">
+                  <input type="checkbox" className="form-check-input mt-0" required />
+                  <span>
+                    {showLogin
+                      ? 'Remember this device'
+                      : 'I accept the terms & privacy policy'}
+                  </span>
+                </label>
+              </div>
+
+              <button type="submit" className="btn-ventures-primary w-100">
+                {showLogin ? 'Sign In' : 'Create Traveler Account'}
+              </button>
+
+              {statusMessage && (
+                <div className="alert alert-success mt-3 mb-0 py-2 small" role="status">
+                  {statusMessage}
+                </div>
+              )}
+            </form>
+          </div>
         </div>
-
-        <form>
-          <div className="fields">
-            <img className="img" src="../face-scan.png" alt="face" />
-            <input
-              className="fill"
-              type="text"
-              name="fn"
-              id="fn"
-              placeholder="Firstname"
-              required
-            />
-
-            <br />
-            <br />
-
-            <img className="img" src="../face-scan.png" alt="face" />
-            <input
-              className="fill"
-              type="text"
-              name="ln"
-              id="ln"
-              placeholder="Lastname"
-              required
-            />
-
-            <br />
-            <br />
-
-            <img className="img" src="../email.png" alt="email" />
-            <input
-              className="fill"
-              type="email"
-              name="em"
-              id="em"
-              placeholder="@email"
-              required
-            />
-
-            <br />
-            <br />
-
-            <img className="img" src="../hide.png" alt="password" />
-            <input
-              className="fill"
-              type="password"
-              name="pass"
-              id="pass"
-              placeholder="password"
-              required
-            />
-
-            <br />
-            <br />
-
-            <img className="img" src="../hide.png" alt="password" />
-            <input
-              className="fill"
-              type="password"
-              name="pass"
-              id="pass"
-              placeholder="confirm password"
-              required
-            />
-
-            <br />
-            <br />
-
-            <img className="img" src="../gender.png" alt="gender" />
-            <select name="gender" id="gender">
-              <option value="0"></option>
-              <option value="1">Male</option>
-              <option value="2">Female</option>
-              <option value="3">Other</option>
-            </select>
-          </div>
-
-          <br />
-          <div className="btn btn-group-lg btn-success ">
-            <span>Submit</span>
-          </div>
-
-          <div className="login">
-            <label>
-              <input type="checkbox" /> I agree to the terms and conditions
-            </label>
-          </div>
-          <br />
-
-          <div className="login">
-            <label>
-              <p>Already have an account </p>
-            </label>
-            ||
-            <span className="log" onClick={() => handleLogin()} style={{ cursor: 'pointer' }}>
-              Login
-            </span>
-          </div>
-        </form>
       </div>
-         ) : (
-      <div id="content2" className="content2">
-        <div>
-          <h3 className="formtxt"><em>Login</em></h3>
-          <br />
-          <h4 className="formtxt">Personal Details</h4>
-        </div>
 
-        <form action="#">
-          <div className="fields1">
-            <img className="img" src="../email.png" alt="email" />
-            <input
-              className="fill"
-              type="email"
-              name="em"
-              id="em"
-              placeholder="@email"
-              required
-            />
-
-            <br />
-            <br />
-
-            <img className="img" src="../hide.png" alt="password" />
-            <input
-              className="fill"
-              type="password"
-              name="pass"
-              id="pass"
-              placeholder="password"
-              required
-            />
-          </div>
-
-          <br />
-          <div className="btn btn-group-lg btn-success ">
-            <span>Submit</span>
-          </div>
-
-          <div className="remember">
-            <label>
-              <input type="checkbox" /> Remember me
-            </label>
-
-            <p>Forgot password ?</p>
-          </div>
-
-          <br />
-
-          <div className="login">
-            <label>
-              <p>Dont have an account </p>
-            </label>
-            || 
-            <span className="register" onClick={() => handleRegister ()} style={{ cursor: 'pointer' }}>
-              Register
-            </span>
-          </div>
-        </form>
-      </div>
-         )}
-  </div>
-
-    <Footer></Footer>
-        </>
-    )
-
-
+      <Footer />
+    </>
+  );
 }
